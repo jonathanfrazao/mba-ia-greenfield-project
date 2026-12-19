@@ -4,8 +4,8 @@ name: phase-03-videos
 status: clean
 issue_count: 0
 sources_mtime:
-  docs/phases/phase-03-videos/context.md: "2026-12-14T22:19:03+00:00"
-  docs/decisions/technical-decisions-phase-03-videos.md: "2026-12-14T22:18:42+00:00"
+  docs/phases/phase-03-videos/context.md: "2026-12-19T15:18:59+00:00"
+  docs/decisions/technical-decisions-phase-03-videos.md: "2026-12-19T15:14:27+00:00"
 issues:
   - id: IC-1
     status: resolved
@@ -104,6 +104,6 @@ _None._
 - **IC-2** _(resolved_by phase-03-videos/TD-02)_ — Architecture diagram declared `API → Storage: Uploads`; TD-02 revision requires the diagram and `CLAUDE.md` to show direct Frontend → Object Storage part upload and BullMQ/Redis as the queue.
 - **AMB-1** _(resolved_by phase-03-videos/TD-08)_ — `draft` is the upload/processing lifecycle state; Fase 04 publication will be a separate attribute.
 - **AMB-2** _(resolved_by phase-03-videos/TD-07)_ — Access matrix fixed: `ready` videos public (metadata, stream, download, thumbnail); non-ready only for the owner (others 404, owner 409 on media routes).
-- **AMB-3** _(resolved_by phase-03-videos/TD-03)_ — Compose pins `minio/minio:RELEASE.2025-09-07T16-13-09Z`.
+- **AMB-3** _(resolved_by phase-03-videos/TD-03)_ — Compose pinned `minio/minio:RELEASE.2025-09-07T16-13-09Z`; TD-03 revision of 2026-12-19 switches to `cgr.dev/chainguard/minio:latest` (with `user: "0"`) because `minio/minio` left Docker Hub.
 - **DG-1** _(resolved_by phase-03-videos/TD-07)_ — `JwtAuthGuard` gains optional authentication on `@Public()` routes (attach `request.user` when a valid token is present; never reject there).
 - **OQ-1 … OQ-8** _(resolved_by phase-03-videos/TD-01 … TD-09)_ — All nine TDs decided (recommended options accepted); libraries pinned in `library-refs.md`.

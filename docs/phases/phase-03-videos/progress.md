@@ -10,7 +10,7 @@
 - **Observations:**
   - `nestjs-api` and `video-worker` share the image `streamtube-nestjs-dev` (single build, FFmpeg installed via apt in `Dockerfile.dev`).
   - `video-worker` restarts until SI-03.8 adds the `start:worker:dev` script (`restart: unless-stopped` also covers the first boot before `npm install`).
-  - MinIO pinned to `minio/minio:RELEASE.2025-09-07T16-13-09Z` (TD-03 revision); no healthcheck because the bucket is created by the application on bootstrap.
+  - MinIO originally pinned to `minio/minio:RELEASE.2025-09-07T16-13-09Z` (TD-03 revision); on 2026-12-19 switched to `cgr.dev/chainguard/minio:latest` with `user: "0"` after `minio/minio` left Docker Hub (TD-03 revision); no healthcheck because the bucket is created by the application on bootstrap.
   - ConfigModule options extracted to `src/config/config-module.options.ts` so the worker bootstraps with the same namespaces and Joi schema.
 
 ### SI-03.2 — StorageModule (cliente S3 interno/público, multipart e URLs pré-assinadas)

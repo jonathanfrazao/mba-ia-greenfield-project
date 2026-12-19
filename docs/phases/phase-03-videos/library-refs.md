@@ -21,7 +21,7 @@ libs:
     source: "https://aws.amazon.com/blogs/developer/generate-presigned-url-modular-aws-sdk-javascript"
     fetched_at: "2026-12-14T22:30:00+00:00"
 sources_mtime:
-  docs/decisions/technical-decisions-phase-03-videos.md: "2026-12-14T22:18:42+00:00"
+  docs/decisions/technical-decisions-phase-03-videos.md: "2026-12-19T15:14:27+00:00"
 ---
 
 # phase-03-videos — Library References

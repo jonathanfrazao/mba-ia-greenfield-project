@@ -38,7 +38,7 @@ Services:
 - `video-worker` — same image as the API, runs `npm run start:worker:dev` (BullMQ consumer + FFmpeg). Starts with `docker compose up -d`; it is background infrastructure for the video pipeline, not the API server
 - `db` — PostgreSQL 17, port `5432`, database `streamtube`, user/password `streamtube`
 - `redis` — Redis 7 (BullMQ backend), port `6379`
-- `minio` — S3-compatible object storage (pinned `minio/minio:RELEASE.2025-09-07T16-13-09Z`), API port `9000`, console `9001`, user `streamtube` / password `streamtube-secret`. The bucket (`S3_BUCKET`) is created by the API/worker on startup
+- `minio` — S3-compatible object storage (`cgr.dev/chainguard/minio:latest` — `minio/minio` is no longer pullable from Docker Hub), API port `9000`, console `9001`, user `streamtube` / password `streamtube-secret`. The bucket (`S3_BUCKET`) is created by the API/worker on startup
 - `mailpit` — SMTP sink, UI on port `8025`
 
 All verification and teardown commands run on the **host machine**:
@@ -75,7 +75,7 @@ npm run start:worker                     # Run the compiled worker (dist/worker.
 npm test                                 # Unit tests
 npm run test:watch                       # Unit tests in watch mode
 npm run test:cov                         # Coverage report
-npm run test:e2e                         # End-to-end tests (always with --runInBand)
+npm run test:e2e                         # End-to-end tests (script already passes --runInBand; 60 s testTimeout in test/jest-e2e.json)
 
 npx tsc --noEmit                         # Type-check (required before declaring a task done)
 npm run lint                             # ESLint with auto-fix

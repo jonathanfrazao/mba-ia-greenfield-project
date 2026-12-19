@@ -3,7 +3,7 @@ kind: phase
 name: phase-03-videos
 sources_mtime:
   docs/project-plan.md: "2026-12-14T21:43:06+00:00"
-  docs/decisions/technical-decisions-phase-03-videos.md: "2026-12-14T22:18:42+00:00"
+  docs/decisions/technical-decisions-phase-03-videos.md: "2026-12-19T15:14:27+00:00"
   docs/decisions/technical-decisions-phase-01-configuracao-base.md: "2026-12-14T21:43:49+00:00"
   docs/decisions/technical-decisions-phase-02-auth.md: "2026-12-14T21:43:49+00:00"
   docs/phases/phase-01-configuracao-base/context.md: "2026-12-14T21:43:49+00:00"
@@ -104,6 +104,7 @@ _Source files:_
 **Revisions:**
 - 2026-12-14 — Storage tests run against the real MinIO service; testing reference updated (resolves IC-1).
 - 2026-12-14 — Compose pins `minio/minio:RELEASE.2025-09-07T16-13-09Z` (resolves AMB-3).
+- 2026-12-19 — Compose switches to `cgr.dev/chainguard/minio:latest` with `user: "0"`: `minio/minio` was withdrawn from Docker Hub and quay.io requires login (keeps AMB-3 resolved).
 
 ### phase-03-videos/TD-04
 

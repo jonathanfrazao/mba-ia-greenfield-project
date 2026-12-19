@@ -3,7 +3,7 @@ kind: phase
 name: phase-03-videos
 sources_mtime:
   docs/project-plan.md: "2026-12-14T21:43:06+00:00"
-  docs/decisions/technical-decisions-phase-03-videos.md: "2026-12-14T22:18:42+00:00"
+  docs/decisions/technical-decisions-phase-03-videos.md: "2026-12-19T15:14:27+00:00"
   docs/phases/phase-02-auth/phase-02-auth.md: "2026-12-14T21:43:49+00:00"
 affected_subprojects: [nestjs-project]
 ---

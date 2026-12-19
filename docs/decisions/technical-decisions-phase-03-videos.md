@@ -115,6 +115,7 @@ _Fixed by the project, not reopened here:_ the object storage technology is S3-c
 **Revisions:**
 - 2026-12-14 — Storage integration tests and e2e tests run against the real MinIO service of `compose.yaml` (no filesystem adapter); `.claude/skills/testing-guide-nestjs-project/references/external-systems.md` is updated to say so (resolves validation IC-1). Rationale: multipart upload, presigned URLs and Range/206 are S3 behaviours a filesystem adapter cannot exercise.
 - 2026-12-14 — Compose pins `minio/minio:RELEASE.2025-09-07T16-13-09Z`, the last community image published before MinIO moved to source-only distribution (Oct 2025); production swaps to AWS S3 via env only (resolves validation AMB-3). Rationale: a pinned tag keeps `docker compose up` reproducible now that `latest` is frozen.
+- 2026-12-19 — Compose switches to `cgr.dev/chainguard/minio:latest`. `minio/minio` was withdrawn from Docker Hub (`pull access denied`) and the quay.io mirror requires login, so the pinned tag above no longer pulls and `docker compose up` failed on a clean machine. Rationale: Chainguard publishes a free, maintained MinIO build; its free tier only offers `latest`, so availability wins over pinning. The image runs as `nonroot` (65532), so the service sets `user: "0"`: otherwise a `minio-data` volume created by the old root image fails with "Unable to write to the backend" (dev-only service).
 
 ---
 

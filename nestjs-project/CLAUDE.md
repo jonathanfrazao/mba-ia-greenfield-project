@@ -72,7 +72,7 @@ npm run start:prod                       # Run compiled build
 npm run start:worker:dev                 # Video worker in watch mode (output in dist-worker/) — normally run by the video-worker service
 npm run start:worker                     # Run the compiled worker (dist/worker.js)
 
-npm test                                 # Unit tests
+npm test                                 # Unit + integration tests (script already passes --runInBand)
 npm run test:watch                       # Unit tests in watch mode
 npm run test:cov                         # Coverage report
 npm run test:e2e                         # End-to-end tests (script already passes --runInBand; 60 s testTimeout in test/jest-e2e.json)
@@ -95,12 +95,14 @@ curl http://localhost:3000
 
 ### Test execution
 
-Integration and e2e suites share a single test database. They **must** be run with `--runInBand`:
+Integration and e2e suites share a single test database. They **must** run with `--runInBand`, which the `test`, `test:cov`, `test:integration` and `test:e2e` scripts already pass:
 
 ```bash
-docker compose exec nestjs-api npm test -- --runInBand
-docker compose exec nestjs-api npm run test:e2e   # already configured
+docker compose exec nestjs-api npm test
+docker compose exec nestjs-api npm run test:e2e
 ```
+
+When calling `npx jest` directly, add `--runInBand` yourself.
 
 Parallel execution causes FK violations, deadlocks, and cross-suite contamination because suites truncate or seed shared tables concurrently.
 
